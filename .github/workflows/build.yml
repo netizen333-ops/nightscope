@@ -1,0 +1,14 @@
+name: Build NIGHTSCOPE (Mac)
+on: [push, workflow_dispatch]
+jobs:
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release -j 4
+      - run: cd build/NightScope_artefacts/Release && zip -ry "$GITHUB_WORKSPACE/NightScope-mac.zip" VST3 AU Standalone
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NightScope-mac
+          path: NightScope-mac.zip
